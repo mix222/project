@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ລະບົບຫຼັງບ້ານ - ຈັດການອໍເດີ້</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Lao', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+        /* 🔍 ສ່ວນກ່ອງຄົ້ນຫາ (Search Section) */
+        
+        .search-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        
+        .search-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .search-group label {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #475569;
+        }
+        
+        .search-input {
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.95rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        
+        .search-input:focus {
+            border-color: #0284c7;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+        }
+        
+        .btn-search-clear {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            height: 43px;
+            transition: 0.2s;
+        }
+        
+        .btn-search-clear:hover {
+            background: #475569;
+        }
+        
+        .order-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            border-left: 5px solid #0284c7;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #64748b;
+        }
+        
+        .order-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .slip-img {
+            max-width: 180px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .slip-img:hover {
+            transform: scale(1.05);
+        }
+        
+        .table-container {
+            max-height: 240px;
+            overflow-y: auto;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-top: 8px;
+            margin-bottom: 10px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        
+        th {
+            background-color: #f8fafc;
+            color: #475569;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .total-price {
+            text-align: right;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #b12704;
+            margin-top: 10px;
+        }
+        
+        .btn-clear {
+            background: #64748b;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            display: block;
+            margin: 20px auto;
+        }
+        
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status-shipping {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+        
+        .status-success {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .status-cancel {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .admin-action-box {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .status-select {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.9rem;
+            cursor: pointer;
+            background: white;
+        }
+        /* 🔴 ປຸ່ມລຶບສະເພາະອໍເດີ້ */
+        
+        .btn-delete-item {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+        
+        .btn-delete-item:hover {
+            background: #dc2626;
+        }
+        
+        .btn-save {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+        
+        .btn-save:hover {
+            background: #059669;
+        }
+        
+        .table-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        .table-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+            <button onclick="goToHome()" style="
+        background-color: #2d2c2c; 
+        color: #615cff; 
+        padding: 10px 20px; 
+        border: 1px solid #ddd; 
+        border-radius: 8px; 
+        cursor: pointer; 
+        display: flex; 
+        align-items: center; 
+        gap: 8px; 
+        font-family: 'Noto Sans Lao', sans-serif; 
+        font-size: 14px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    " onmouseover="this.style.backgroundColor='#f0f0f0'; this.style.borderColor='#bbb';" onmouseout="this.style.backgroundColor='#ffffff'; this.style.borderColor='#ddd';">
+        <a href="index.html">🏠 ກັບຄືນໜ້າທຳອິດ</a>
+    </button>
+        </div>
+
+        <h1>📦 ລະບົບຫຼັງບ້ານ (ລາຍການສັ່ງຊື້ຂອງລູກຄ້າ)</h1>
+
+        <div class="search-container">
+            <div class="search-group">
+                <label for="search-text">🔍 ຄົ້ນຫາອໍເດີ້</label>
+                <input type="text" id="search-text" class="search-input" placeholder="ລະຫັດອໍເດີ້, ຊື່ລູກຄ້າ, ເບີໂທ..." oninput="renderOrders()">
+            </div>
+            <div class="search-group">
+                <label for="search-date">📅 ເລືອກວັນທີ</label>
+                <input type="date" id="search-date" class="search-input" onchange="renderOrders()">
+            </div>
+            <button class="btn-search-clear" onclick="clearSearch()">🔄 ລ້າງການຄົ້ນຫາ</button>
+        </div>
+
+        <div id="admin-orders-list"></div>
+        <button class="btn-clear" onclick="clearAllOrders()">🧹 ລຶບຂໍ້ມູນອໍເດີ້ທັງໝົດ</button>
+    </div>
+    <div id="custom-confirm" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:9999; justify-content:center; align-items:center;">
+        <div style="background:white; padding:25px; border-radius:12px; width:90%; max-width:400px; text-align:center; box-shadow:0 4px 15px rgba(0,0,0,0.2);">
+            <h3 style="margin-bottom:15px; color:#1e293b;">ຢືນຢັນການລຶບ</h3>
+            <p id="confirm-message" style="margin-bottom:25px; color:#475569;"></p>
+            <div style="display:flex; gap:10px; justify-content:center;">
+                <button onclick="closeModal()" style="padding:10px 20px; border-radius:6px; border:none; background:#e2e8f0; cursor:pointer;">ຍົກເລີກ</button>
+                <button id="confirm-btn" style="padding:10px 20px; border-radius:6px; border:none; background:#ef4444; color:white; cursor:pointer;">ຕົກລົງ</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderOrders();
+        });
+
+        function renderOrders() {
+            const ordersListContainer = document.getElementById('admin-orders-list');
+            const orders = JSON.parse(localStorage.getItem('myshop_orders')) || [];
+
+            const searchText = document.getElementById('search-text').value.toLowerCase().trim();
+            const searchDate = document.getElementById('search-date').value;
+
+            if (orders.length === 0) {
+                ordersListContainer.innerHTML = `<p style="text-align:center; color:#94a3b8; font-size:1.2rem;">📭 ບໍ່ທັນມີຄຳສັ່ງຊື້ເທື່ອ...</p>`;
+                return;
+            }
+
+            const filteredOrders = orders.filter(order => {
+                const matchesText =
+                    order.orderId.toLowerCase().includes(searchText) ||
+                    (order.name && order.name.toLowerCase().includes(searchText)) ||
+                    (order.phone && order.phone.toLowerCase().includes(searchText));
+
+                let matchesDate = true;
+                if (searchDate) {
+                    const d = new Date(searchDate);
+                    const formattedSearchDate = `${d.getMonth() + 1}/${d.getDate()}/${d.getFullYear()}`;
+                    matchesDate = order.date && order.date.includes(formattedSearchDate);
+                }
+
+                return matchesText && matchesDate;
+            });
+
+            if (filteredOrders.length === 0) {
+                ordersListContainer.innerHTML = `<p style="text-align:center; color:#94a3b8; font-size:1.2rem; padding: 20px;">🔍 ບໍ່ພົບຂໍ້ມູນອໍເດີ້ທີ່ຄົ້ນຫາ...</p>`;
+                return;
+            }
+
+            ordersListContainer.innerHTML = [...filteredOrders].reverse().map(order => {
+                const itemsTable = order.items.map(item => `
+                    <tr>
+                        <td><img src="${item.image || ''}" width="35" style="border-radius:4px; object-fit: cover;"></td>
+                        <td>${item.name}</td>
+                        <td>${item.price.toLocaleString()} ກີບ</td>
+                        <td>x${item.quantity}</td>
+                    </tr>
+                `).join('');
+
+                const slipHTML = order.slipImage ?
+                    `<a href="${order.slipImage}" target="_blank"><img src="${order.slipImage}" class="slip-img" title="ກົດເພື່ອເບິ່ງຮູບຂະໜາດໃຫຍ່"></a>` :
+                    `<span style="color:#ef4444; font-weight:bold;">(ເກັບເງິນປາຍທາງ)</span>`;
+
+                const currentStatus = order.status || 'pending';
+                let statusClass = 'status-pending';
+                let statusText = '⏳ ລໍຖ້າກວດສອບ';
+
+                if (currentStatus === 'shipping') {
+                    statusClass = 'status-shipping';
+                    statusText = '🚚 ກຳລັງຈັດສົ່ງ';
+                } else if (currentStatus === 'success') {
+                    statusClass = 'status-success';
+                    statusText = '✅ ສົ່ງສຳເລັດ';
+                } else if (currentStatus === 'cancel') {
+                    statusClass = 'status-cancel';
+                    statusText = '❌ ຍົກເລີກອໍເດີ້';
+                }
+
+                return `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span>🆔 ລະຫັດອໍເດີ້: ${order.orderId}</span>
+                            <div>
+                                <span class="status-badge ${statusClass}">${statusText}</span>
+                                <span style="margin-left: 15px; font-weight: normal; font-size: 0.9rem;">📅 ເວລາ: ${order.date || ''}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="order-info">
+                            <div>
+                                <strong>👤 ຂໍ້ມູນລູກຄ້າ:</strong><br>
+                                ຊື່: ${order.name || ''}<br>
+                                ເບີໂທ: ${order.phone || ''}<br>
+                                ທີ່ຢູ່: ${order.address || ''}
+                            </div>
+                            <div>
+                                <strong>💳 ວິທີການຊຳລະເງິນ:</strong><br>
+                                ${order.payment || ''}
+                            </div>
+                            <div>
+                                <strong>📸 ຫຼັກຖານການໂອນ (ສະລິບ):</strong><br>
+                                ${slipHTML}
+                            </div>
+                        </div>
+                        
+                        <strong>🛒 ລາຍການສິນຄ້າ:</strong>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr><th>ຮູບ</th><th>ຊື່ສິນຄ້າ</th><th>ລາຄາ</th><th>ຈຳນວນ</th></tr>
+                                </thead>
+                                <tbody>
+                                    ${itemsTable}
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="total-price">ຍອດລວມທັງໝົດ: ${(order.total || 0).toLocaleString()} ກີບ</div>
+
+                        <div class="admin-action-box">
+                            <label style="font-weight:bold; color:#475569;">🛠️ ຈັດການສະຖານະ:</label>
+                            <select id="select-${order.orderId}" class="status-select">
+                                <option value="pending" ${currentStatus === 'pending' ? 'selected' : ''}>⏳ ລໍຖ້າກວດສອບ</option>
+                                <option value="shipping" ${currentStatus === 'shipping' ? 'selected' : ''}>🚚 ກຳລັງຈັດສົ່ງ</option>
+                                <option value="success" ${currentStatus === 'success' ? 'selected' : ''}>✅ ສົ່ງສຳເລັດ</option>
+                                <option value="cancel" ${currentStatus === 'cancel' ? 'selected' : ''}>❌ ຍົກເລີກອໍເດີ້</option>
+                            </select>
+                            <button class="btn-delete-item" onclick="deleteOrder('${order.orderId}')">🗑️ ລຶບອໍເດີ້</button>
+                            <button class="btn-save" onclick="updateOrderStatus('${order.orderId}')">💾 ບັນທຶກ</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 🎯 ຟັງຊັນລຶບອໍເດີ້ສະເພາະລາຍການ
+        // ຟັງຊັນເປີດ Modal ແທນທີ່ alert()
+        function deleteOrder(orderId) {
+            const modal = document.getElementById('custom-confirm');
+            const msg = document.getElementById('confirm-message');
+            const btn = document.getElementById('confirm-btn');
+
+            msg.innerText = `ເຈົ້າແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶບອໍເດີ້ລະຫັດ: ${orderId}?`;
+            modal.style.display = 'flex'; // ສະແດງ Modal
+
+            // ເມື່ອກົດຕົກລົງ
+            btn.onclick = function() {
+                let orders = JSON.parse(localStorage.getItem('myshop_orders')) || [];
+                orders = orders.filter(order => order.orderId !== orderId);
+                localStorage.setItem('myshop_orders', JSON.stringify(orders));
+
+                closeModal();
+                renderOrders(); // ໂຫຼດໜ້າຈໍໃໝ່
+            };
+        }
+
+        function closeModal() {
+            document.getElementById('custom-confirm').style.display = 'none';
+        }
+
+        function clearSearch() {
+            document.getElementById('search-text').value = '';
+            document.getElementById('search-date').value = '';
+            renderOrders();
+        }
+
+        function updateOrderStatus(orderId) {
+            const selectElement = document.getElementById(`select-${orderId}`);
+            if (!selectElement) return;
+
+            const newStatus = selectElement.value;
+            let orders = JSON.parse(localStorage.getItem('myshop_orders')) || [];
+
+            orders = orders.map(order => {
+                if (order.orderId === orderId) {
+                    order.status = newStatus;
+                }
+                return order;
+            });
+
+            localStorage.setItem('myshop_orders', JSON.stringify(orders));
+            alert(`🎉 ອັບເດດສະຖານະອໍເດີ້ ${orderId} ສຳເລັດແລ້ວ!`);
+            renderOrders();
+        }
+
+        function clearAllOrders() {
+            if (confirm("ເຈົ້າແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶບປະຫວັດອໍເດີ້ທັງໝົດ?")) {
+                localStorage.removeItem('myshop_orders');
+                window.location.reload();
+            }
+        }
+    </script>
+</body>
+
+</html>

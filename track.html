@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ປະຫວັດການສັ່ງຊື້</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Lao', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 30px;
+            font-size: 1.6rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .order-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            border-left: 5px solid #2563eb;
+            position: relative;
+        }
+        
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .order-id {
+            font-weight: bold;
+            color: #2563eb;
+            font-size: 1.05rem;
+        }
+        
+        .order-date {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+        
+        .customer-summary {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-bottom: 15px;
+            background: #f8fafc;
+            padding: 10px 12px;
+            border-radius: 6px;
+            border: 1px solid #f1f5f9;
+        }
+        
+        .item-list-container {
+            max-height: 180px;
+            overflow-y: auto;
+            padding-right: 8px;
+            border-top: 1px dashed #cbd5e1;
+            border-bottom: 1px dashed #cbd5e1;
+            margin-bottom: 12px;
+            padding-top: 8px;
+            padding-bottom: 8px;
+        }
+        
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            font-size: 0.95rem;
+        }
+        
+        .total-row {
+            text-align: right;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #b12704;
+            margin-top: 10px;
+        }
+        /* 🏷️ ປ້າຍສະຖານະ */
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status-shipping {
+            background: #e0f2fe;
+            color: #0284c7;
+        }
+        
+        .status-success {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+        
+        .status-cancel {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+        
+        .btn-home {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 30px auto 0 auto;
+        }
+        
+        .btn-home:hover {
+            background: #0f172a;
+        }
+        
+        .item-list-container::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .item-list-container::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .item-list-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+            <button class="btn-home" onclick="goToHome()" style="margin: 0;">🏠 ກັບຄືນໜ້າທຳອິດ</button>
+        </div>
+
+        <h1>📦 ການສັ່ງຊື້ຂອງທ່ານ</h1>
+        <div id="customer-orders-list"></div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            renderCustomerOrders();
+        });
+
+        function renderCustomerOrders() {
+            const listContainer = document.getElementById('customer-orders-list');
+            const orders = JSON.parse(localStorage.getItem('myshop_orders')) || [];
+
+            if (orders.length === 0) {
+                listContainer.innerHTML = `<p style="text-align:center; color:#94a3b8; font-size:1.2rem; margin-top: 40px;">📭 ທ່ານຍັງບໍ່ມີປະຫວັດການສັ່ງຊື້ເທື່ອ...</p>`;
+                return;
+            }
+
+            listContainer.innerHTML = [...orders].reverse().map(order => {
+                const itemsHTML = order.items.map(item => `
+                    <div class="item-row">
+                        <span class="item-name">• ${item.name} (x${item.quantity})</span>
+                        <span class="item-price">${(item.price * item.quantity).toLocaleString()} ກີບ</span>
+                    </div>
+                `).join('');
+
+                // ດຶງຄ່າສະຖານະ
+                const currentStatus = order.status || 'pending';
+                let statusClass = 'status-pending';
+                let statusText = '⏳ ລໍຖ້າກວດສອບ';
+
+                if (currentStatus === 'shipping') {
+                    statusClass = 'status-shipping';
+                    statusText = '🚚 ກຳລັງຈັດສົ່ງ';
+                } else if (currentStatus === 'success') {
+                    statusClass = 'status-success';
+                    statusText = '✅ ສົ່ງສຳເລັດ';
+                } else if (currentStatus === 'cancel') {
+                    statusClass = 'status-cancel';
+                    statusText = '❌ ອໍເດີ້ຖືກຍົກເລີກ';
+                }
+
+                return `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <span class="order-id">🆔 ລະຫັດ: ${order.orderId}</span>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span class="status-badge ${statusClass}">${statusText}</span>
+                                <span class="order-date">📅 ວันທີ: ${order.date || ''}</span>
+                            </div>
+                        </div>
+
+                        <div class="customer-summary">
+                            👤 <strong>ຜູ້ຮັບ:</strong> ${order.name || ''} &nbsp;|&nbsp; 📞 <strong>ເບີໂທ:</strong> ${order.phone || ''}
+                        </div>
+                        
+                        <div class="item-list-container">
+                            ${itemsHTML}
+                        </div>
+                        
+                        <div class="total-row">
+                            ຍອດລວມທັງໝົດ: ${(order.total || 0).toLocaleString()} ກີບ
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function goToHome() {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+
+</html>

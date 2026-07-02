@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ຕິດຕໍ່ພວກເຮົາ - MyShop</title>
+    <style>
+        /* --- Style ພື້ນຖານໃຫ້ເຂົ້າກັບໜ້າອື່ນໆ --- */
+        
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            /* 2. ຕັ້ງຄ່າໃຫ້ທຸກ Element ໃຊ້ຟອນ Noto Sans Lao */
+            font-family: 'Noto Sans Lao', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* --- ແຖບເມນູດ້ານເທິງ (Header) --- */
+        
+        header {
+            background-color: #1a252f;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        header .logo {
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+        
+        header nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+        
+        header nav a:hover {
+            text-decoration: underline;
+        }
+        /* --- ສ່ວນເນື້ອຫາຫຼັກ --- */
+        
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 30px;
+        }
+        
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        /* --- ກ່ອງຂໍ້ມູນການຕິດຕໍ່ --- */
+        
+        .contact-info {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-info h2 {
+            color: #1a252f;
+            margin-bottom: 20px;
+            font-size: 20px;
+            border-bottom: 2px solid #34495e;
+            padding-bottom: 8px;
+        }
+        
+        .info-item {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .info-item span {
+            font-size: 20px;
+            margin-right: 15px;
+        }
+        /* --- ກ່ອງຟອມສົ່ງຂໍ້ຄວາມ --- */
+        
+        .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-form h2 {
+            color: #1a252f;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+        
+        .btn-submit {
+            background-color: #f39c12;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 16px;
+            transition: 0.2s;
+        }
+        
+        .btn-submit:hover {
+            background-color: #e67e22;
+        }
+        /* --- Footer --- */
+        
+        footer {
+            background-color: #1a252f;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">MyShop</a>
+        <nav>
+            <a href="index.html">ໜ້າທຳອິດ</a>
+            <a href="shop.html">ສິນຄ້າ</a>
+            <a href="cart.html" class="cart-icon">ກະຕ່າ (<span id="cart-count">0</span>)</a>
+            <a href="track.html" style="color: #f39c12; font-weight: bold;">ຕິດຕາມອໍເດີ້</a>
+            <a href="contact.html" style="color: #f39c12; font-weight: bold;">ຕິດຕໍ່ເຮົາ</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>📞 ຕິດຕໍ່ເຮົາ (Contact Us)</h1>
+
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h2>🏢 ຂໍ້ມູນຮ້ານຄ້າ MyShop</h2>
+                <div class="info-item">
+                    <span>📍</span>
+                    <p><strong>ທີ່ຢູ່:</strong> ຄະນະວິສະວະກຳສາດ, ມະຫາວິທະຍາໄລແຫ່ງຊາດ (ດົງໂດກ), ນະຄອນຫຼວງວຽງຈັນ, ສປປ ລາວ</p>
+                </div>
+                <div class="info-item">
+                    <span>📞</span>
+                    <p><strong>ເບີໂທລະສັບ:</strong> +856 20 XXXXXXXX</p>
+                </div>
+                <div class="info-item">
+                    <span>✉️</span>
+                    <p><strong>ອີເມວ:</strong> info@myshop.com</p>
+                </div>
+                <div class="info-item">
+                    <span>⏰</span>
+                    <p><strong>ເວລາເຮັດວຽກ:</strong> ວັນຈັນ - ວັນເສົາ (08:00 - 17:00)</p>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <h2>✉️ ສົ່ງຂໍ້ຄວາມຫາເຮົາ</h2>
+                <form id="messageForm" onsubmit="sendMessage(event)">
+                    <div class="form-group">
+                        <label>ຊື່ຜູ້ຕິດຕໍ່:</label>
+                        <input type="text" id="senderName" required placeholder="ກະລຸນາກອກຊື່ຂອງທ່ານ">
+                    </div>
+                    <div class="form-group">
+                        <label>ເບີໂທ ຫຼື ອີເມວ:</label>
+                        <input type="text" id="senderContact" required placeholder="ກະລຸນາກອກເບີໂທ ຫຼື ອີເມວ">
+                    </div>
+                    <div class="form-group">
+                        <label>ຂໍ້ຄວາມ / ຄຳຕິຊົມ:</label>
+                        <textarea id="senderMessage" required placeholder="ພິມຂໍ້ຄວາມທີ່ຕ້ອງການຕິດຕໍ່ບ່ອນນີ້..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">🚀 ສົ່ງຂໍ້ຄວາມ</button>
+                </form>
+            </div>
+            <p>
+                ເບີໂທລະສັບ:
+                <a href="https://wa.me/8562058490002" target="_blank" style="text-decoration: none; color: #25D366; font-weight: bold;">
+        +856 20 58490002 (WhatsApp)
+    </a>
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 MyShop. All Rights Reserved.
+    </footer>
+
+    <script>
+        // ຟັງຊັນຈຳລອງການສົ່ງຂໍ້ຄວາມຂອງລູກຄ້າ
+        function sendMessage(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('senderName').value;
+            const contact = document.getElementById('senderContact').value;
+            const message = document.getElementById('senderMessage').value;
+
+            // ສະແດງ Alert ແຈ້ງເຕືອນລູກຄ້າ
+            alert(`🎉 ຂອບໃຈທ່ານ ${name}!\nລະບົບໄດ້ຮັບຂໍ້ຄວາມຂອງທ່ານແລ້ວ, ເຮົາຈະຕິດຕໍ່ກັບໄປໂດຍໄວທີ່ສຸດ.`);
+
+            // ເຄຼຍຟອມໃຫ້ເປັນຫວ່າງເປົ່າ
+            document.getElementById('messageForm').reset();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyShop - ກະຕ່າສິນຄ້າຂອງທ່ານ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h2>MyShop</h2>
+        </div>
+        <nav>
+            <a href="index.html">ໜ້າທຳອິດ</a>
+            <a href="shop.html">ສິນຄ້າ</a>
+            <a href="cart.html" class="cart-icon">**ກະຕ່າ** (<span id="cart-count">0</span>)</a>
+            <a href="track.html" style="color: #f39c12; font-weight: bold;">ຕິດຕາມອໍເດີ້</a>
+            <a href="contact.html" style="color: #f39c12; font-weight: bold;">ຕິດຕໍ່ເຮົາ</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>🛒 ກະຕ່າສິນຄ້າຂອງທ່ານ</h2>
+        <br>
+        <table>
+            <thead>
+                <tr>
+                    <th>ຮູບ</th>
+                    <th>ສິນຄ້າ</th>
+                    <th>ລາຄາ</th>
+                    <th>ຈຳນວນ</th>
+                    <th>ລວມ</th>
+                    <th>ຈັດການ</th>
+                </tr>
+            </thead>
+            <tbody id="cart-table-body">
+            </tbody>
+        </table>
+
+        <div style="text-align: right; margin-top: 20px;">
+            <h3>ຍອດລວມທັງໝົດ: <span id="cart-total-price" style="color:#b12704;">0</span> ກີບ</h3>
+            <br>
+            <a href="checkout.html" class="btn">ໄປໜ້າຊຳລະເງິນ</a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MyShop. All Rights Reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

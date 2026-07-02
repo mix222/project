@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyShop - ຊຳລະເງິນ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <h2>MyShop</h2>
+        </div>
+        <nav>
+            <a href="index.html">ໜ້າທຳອິດ</a>
+            <a href="shop.html">ສິນຄ້າ</a>
+            <a href="cart.html" class="cart-icon">ກະຕ່າ (<span id="cart-count">0</span>)</a>
+            <a href="track.html" style="color: #f39c12; font-weight: bold;">ຕິດຕາມອໍເດີ້</a>
+            <a href="contact.html" style="color: #f39c12; font-weight: bold;">ຕິດຕໍ່ເຮົາ</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h2>📝 ກອກຂໍ້ມູນການຈັດສົ່ງ ແລະ ຊຳລະເງິນ</h2>
+        <br>
+
+        <div class="checkout-box">
+            <form id="checkout-form">
+
+                <div class="form-group">
+                    <label># ຊື່ ແລະ ນາມສະກຸນ:</label>
+                    <input type="text" id="cusName" required>
+                </div>
+
+                <div class="form-group">
+                    <label># ເບີໂທລະສັບຕິດຕໍ່:</label>
+                    <input type="tel" id="cusPhone" required>
+                </div>
+
+                <div class="form-group">
+                    <label># ທີ່ຢູ່ຈັດສົ່ງ (ແຂວງ/ເມືອງ/ບ້ານ):</label>
+                    <input type="text" id="cusAddress" required>
+                </div>
+
+                <div class="form-group">
+                    <label># ວິທີການຊຳລະເງິນ:</label>
+                    <select id="paymentMethod" name="paymentMethod" onchange="toggleQRCode()">
+                        <option value="cod">ເກັບເງິນປາຍທາງ (COD)</option>
+                        <option value="bcel">ໂອນຜ່ານ BCEL One</option>
+                    </select>
+                </div>
+
+                <div id="qrcode-section" class="qr-card-container" style="display: none;">
+                    <p style="font-weight: bold; font-size: 16px;">BCEL One OnePay</p>
+
+                    <div class="qr-white-board">
+                        <p style="font-size: 12px; color: #666; font-weight: bold;">💡 ໂອນເງິນຂ້າມທະນາຄານຜ່ານ LAPNet<br>LAO QR</p>
+
+                        <img class="qr-real-img" src="/Final/img/bcel.png" alt="LAO QR">
+
+                        <p style="font-size: 14px; font-weight: bold; margin-bottom: 5px;">HATSADY THONGKHAM MR</p>
+                        <p style="font-size: 12px; color: #2f80ed; margin-bottom: 10px;">221-12-xxxxx943</p>
+
+                        <div class="amount-badge">
+                            <span id="checkout-total">0</span> ກີບ / LAK
+                        </div>
+                    </div>
+                    <p style="font-size: 11px; margin-top: 10px; color: #ffe6e6;">* ກະລຸນາກອກຍອດເງິນໃຫ້ກົງກັບບັດດ້ານເທິງນີ້</p>
+                </div>
+
+                <div id="slip-upload-section" class="form-group" style="margin-top: 20px; display: none;">
+                    <label style="font-weight: bold; color: #d32f2f;">📸 ແນບສະລິບຫຼັກຖານການໂອນເງິນ:</label>
+                    <input type="file" id="slipInput" accept="image/*" style="margin-top: 5px; padding: 8px; border: 1px dashed #e42129; width: 100%; border-radius: 8px; background: #fff5f5;">
+                </div>
+
+                <button type="button" onclick="placeOrder()" class="btn-submit">ຢືນຢັນການສັ່ງຊື້</button>
+
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 MyShop. All Rights Reserved.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
